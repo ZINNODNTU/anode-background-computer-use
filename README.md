@@ -6,6 +6,12 @@
 >
 > **Tiếng Việt:** Đây là repository nghiên cứu và thiết kế, **chưa phải phần mềm đã triển khai và kiểm thử**.
 
+### Infographic ? Research concept (minh h?a ki?n tr?c ?? xu?t)
+
+![Anode + AI Computer Use ? concept architecture, separate human desktop and AI Windows child session, monitoring, strengths and limitations](assets/anode-ai-computer-use-research-concept.webp)
+
+> **Note:** Concept infographic for community discussion, **not** an actual screenshot of a finished application. Live monitoring, agent orchestration and takeover are proposed features; Anode already provides a built-in viewer.
+
 ## 1. Vấn đề / Problem
 
 Một computer-use agent thường cần click, gõ phím, chuyển focus và chụp màn hình. Khi chạy trên desktop chính, người dùng và agent có thể tranh nhau chuột/bàn phím, mất focus, sai mục tiêu thao tác hoặc gây gián đoạn công việc. Mục tiêu là **phân tách bề mặt điều khiển**, nhưng vẫn **quan sát và can thiệp được**.
