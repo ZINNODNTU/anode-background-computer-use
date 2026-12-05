@@ -12,3 +12,12 @@ Reviewed 2026-12-05. These are upstream statements and published developer tests
 
 ## Integrity policy
 Always label statements as **upstream documented**, **developer tested**, **locally validated**, or **proposed**. Do not present illustrative architecture, FPS, or resource estimates as observed facts. Version-pin and provide reproduction steps for any local benchmark.
+
+## Additional verified upstream limitations (2026-12-05)
+
+- [Anode USAGE](https://github.com/skulitom/Anode/blob/main/docs/USAGE.md): one connected child seat per machine; Windows credentials can be requested after Windows Hello/PIN sign-in; single-instance programs can fail to run in both sessions; Chrome/Edge require separate profiles. **Source type:** upstream documentation.
+- [Anode SECURITY](https://github.com/skulitom/Anode/blob/main/docs/SECURITY.md): child session runs with the user's account, not as an isolated security principal; browser profile data may survive seat restarts. **Source type:** upstream documentation.
+- [Anode ARCHITECTURE](https://github.com/skulitom/Anode/blob/main/docs/ARCHITECTURE.md): implementation relies on Windows child-session facilities rather than a full guest Windows VM; Windows may reuse credentials but can require native authentication. **Source type:** upstream documentation.
+- [Anode COMPARISON](https://github.com/skulitom/Anode/blob/main/docs/COMPARISON.md): intended difference from tools operating in the foreground; eligibility by Windows edition and the one-seat tradeoff. **Source type:** upstream-maintainer comparison.
+
+**Claim boundaries:** “No VM required” does **not** mean “zero overhead” or “sandbox”. “Can persist browser authentication” does **not** mean “shares desktop browser profile” or “never has to sign in again”. “One Anode seat” does **not** mean “only one application in the seat”. No CPU/RAM, concurrent-GUI or sign-in reliability benchmark is claimed by this research repo.

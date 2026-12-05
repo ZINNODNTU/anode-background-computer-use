@@ -32,6 +32,21 @@ flowchart LR
 
 **Phân biệt quan trọng:** Anode hiện tại giới hạn **một seat trên mỗi PC**, nhiều agent **thay phiên** thông qua lease; không thể suy ra mỗi agent có một desktop độc lập và chạy GUI đồng thời. Đa nhiệm có thể là (a) người dùng + một agent hoạt động đồng thời ở hai session; (b) nhiều tác vụ AI được xếp hàng/chuyển lượt; (c) các tác vụ không cần GUI chạy song song ngoài seat. Muốn nhiều GUI agent đồng thời thực sự cần thêm VM/remote host hoặc giải pháp khác.
 
+### Những lợi thế nổi bật cần phân biệt rõ
+
+**1. Không cần máy ảo Windows.** Anode sử dụng Windows Child Session trên hệ điều hành hiện tại, không phải cài thêm Windows khách, tạo ổ đĩa VM hoặc quản trị một máy ảo riêng. Các ứng dụng bên trong seat vẫn tiêu thụ tài nguyên; mức tiết kiệm CPU/RAM so với VM là **giả thuyết cần benchmark**, không phải kết quả đã đo trong repo này.
+
+**2. Tận dụng tài khoản Windows đang sử dụng.** Child Session chạy với tài khoản của người dùng, không phải tạo tài khoản Windows thứ hai. Windows cố gắng tái sử dụng thông tin xác thực, **nhưng vẫn có thể yêu cầu nhập lại mật khẩu qua hộp thoại đăng nhập của Windows** (chẳng hạn khi đăng nhập bằng PIN/Windows Hello hoặc reconnect thất bại). Vì vậy không nên quảng bá là “luôn luôn không cần đăng nhập lại”.
+
+**3. Duy trì phiên đăng nhập trình duyệt Anode.** Chrome/Edge trong Anode sử dụng **profile riêng** và có thể giữ cookie, trạng thái đăng nhập qua những lần chạy sau. Người dùng thường chỉ cần đăng nhập ban đầu trong profile đó, trừ khi dịch vụ yêu cầu xác thực lại. **Không tự thừa hưởng phiên Chrome/Edge trên desktop chính.**
+
+**4. Độc lập chuột, bàn phím và focus.** AI thao tác trong seat, còn người dùng tiếp tục làm việc trên desktop chính. Điều kiện là Computer Use Engine phải gửi đúng phiên Windows; không được âm thầm chuyển thao tác sang desktop chính khi seat gặp lỗi.
+
+**5. Có khả năng quan sát và tích hợp.** Anode cung cấp Viewer, ảnh chụp và giao diện MCP/CLI. Dashboard giám sát, action timeline, cơ chế bàn giao quyền điều khiển và quản lý nhiều agent trong repository này **mới là kiến trúc đề xuất**.
+
+**Nguồn:** [Anode README](https://github.com/skulitom/Anode), [USAGE](https://github.com/skulitom/Anode/blob/main/docs/USAGE.md), [SECURITY](https://github.com/skulitom/Anode/blob/main/docs/SECURITY.md).
+
+
 ## 3. Điểm mạnh / Strengths
 
 | Ưu điểm | Giá trị | Điều kiện / caveat |
@@ -42,6 +57,15 @@ flowchart LR
 | MCP/CLI | Dễ gắn với agent orchestration có sẵn | Agent phải sử dụng công cụ Anode; không tự động chuyển built-in computer use |
 | Không nhất thiết dùng VM | Có thể nhẹ hơn VM đầy đủ trong vài cấu hình | Cần đo CPU/RAM, chưa có benchmark của repo này |
 | Quyền can thiệp | Có thể thiết kế pause, takeover, handback | Phải xây state machine và cơ chế khoá thao tác |
+
+### Giới hạn quan trọng: một seat không có nghĩa một ứng dụng
+
+**Anode hiện hỗ trợ một Child Session (seat) đang hoạt động trên mỗi PC.** Một seat **có thể mở nhiều ứng dụng**; tuy nhiên tất cả ứng dụng trong seat dùng chung focus, con trỏ và hàng đợi input của seat. Vì vậy **hai AI Agent không được đồng thời nhập liệu/click độc lập trong cùng seat**; cần chia lượt bằng lease và task queue.
+
+Một hạn chế **khác** là **single-instance application**: một số ứng dụng Windows chỉ cho phép một instance trên một tài khoản, dẫn đến việc không mở được bản sao trong Anode nếu desktop chính đã chạy ứng dụng đó. Đây là vấn đề của **ứng dụng**, không phải quy tắc “mỗi seat chỉ chạy một ứng dụng”.
+
+Để chạy nhiều AI điều khiển những desktop GUI **thật sự độc lập cùng lúc**, cần backend bổ sung như nhiều VM, remote machines hoặc các môi trường có phiên độc lập khác. Anode cũng **không phải sandbox** vì chia sẻ tài khoản, file và quyền truy cập với máy chính.
+
 
 ## 4. Điểm yếu & rủi ro / Limitations
 
@@ -112,6 +136,15 @@ flowchart LR
 - [Security, privacy & observability](docs/SECURITY-AND-OBSERVABILITY.md)
 - [Nguồn và mức độ xác minh](docs/REFERENCES.md)
 - [Event mẫu](examples/action-event.json)
+
+### Open research: mong muốn đóng góp thêm giải pháp cho cộng đồng
+
+Repository được xây dựng để **chia sẻ nghiên cứu công khai**, ghi nhận ưu/nhược điểm của Anode và trao đổi các giải pháp khả thi cùng cộng đồng AI/Windows Automation. Đây **không phải bản thương mại, không phải sản phẩm đã hoàn thiện**.
+
+Rất hoan nghênh Issues/Pull Requests về **Windows-MCP / Claude Code / Codex integration**, quan sát màn hình và action log, xử lý ứng dụng single-instance, tối ưu RAM/CPU/FPS, cơ chế điều phối nhiều agent và benchmark có thể tái hiện. Khi chia sẻ kết quả, hãy phân biệt tính năng Anode đã hỗ trợ với ý tưởng/giải pháp đang đề xuất.
+
+Đọc [Hướng dẫn đóng góp và đề tài mở](docs/COMMUNITY-CONTRIBUTIONS.md). Mọi đóng góp về tài liệu, thử nghiệm hoặc cách tiếp cận thay thế đều hữu ích.
+
 
 ## 9. Related projects & attribution
 

@@ -38,3 +38,11 @@ interface SeatAdapter {
 ```
 
 *Interface is illustrative only: not the literal Anode API.*
+
+## Seat capacity vs. application capacity
+
+Anode currently provides **one active child seat per PC**, not a one-application limit. **Multiple applications** may run in that seat, but all share the same session input/focus; the GUI lease should therefore cover **the entire seat**, not just a window. A separate single-instance limitation belongs to particular applications, some of which refuse a second copy while the main desktop already owns the instance.
+
+Anode uses the current Windows account (not a guest VM OS). A seat may require native Windows credential entry when automatic sign-in fails. Chrome/Edge in the seat should use dedicated persistent profiles; sign-in from the main desktop is not automatically inherited.
+
+These observations follow [Anode USAGE](https://github.com/skulitom/Anode/blob/main/docs/USAGE.md) and [ARCHITECTURE](https://github.com/skulitom/Anode/blob/main/docs/ARCHITECTURE.md); this repository's event timeline, lease implementation and monitoring dashboard remain proposed, not deployed.
