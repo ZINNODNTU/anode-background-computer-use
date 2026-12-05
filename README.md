@@ -6,7 +6,7 @@
 >
 > **Tiếng Việt:** Đây là repository nghiên cứu và thiết kế, **chưa phải phần mềm đã triển khai và kiểm thử**.
 
-### Infographic ? Research concept (minh h?a ki?n tr?c ?? xu?t)
+### Infographic 
 
 ![Anode + AI Computer Use ? concept architecture, separate human desktop and AI Windows child session, monitoring, strengths and limitations](assets/anode-ai-computer-use-research-concept.webp)
 
