@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-05T13:31:15Z",
+  "task_id": "task-123",
+  "agent_id": "agent-a",
+  "seat_id": "anode-primary",
+  "action": "click",
+  "target": "search-field",
+  "status": "verified",
+  "duration_ms": 420,
+  "screenshot_ref": "local://redacted/task-123/0015.png"
+}

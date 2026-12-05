@@ -1,0 +1,9 @@
+.env
+*.log
+*.png
+*.jpg
+*.webm
+captures/
+secrets/
+node_modules/
+__pycache__/
